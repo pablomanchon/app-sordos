@@ -40,12 +40,11 @@ export function useSpeechToText() {
         }
 
         const rec = new SR();
-        rec.lang = "es-AR";
+        rec.lang = "es-ES";
         rec.continuous = true;
+        rec.interimResults = false;
+        rec.continuous = false;
 
-        // Si querés evitar *casi todas* las repeticiones en móvil:
-        // rec.interimResults = false;
-        // Si querés texto “en vivo” (gris), dejalo true:
         rec.interimResults = true;
 
         rec.onstart = () => setListening(true);
